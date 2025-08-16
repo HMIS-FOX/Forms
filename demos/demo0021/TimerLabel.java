@@ -5,6 +5,7 @@ import java.awt.event.*;
 
 public class TimerLabel extends JLabel implements ActionListener {
 
+    private static final long serialVersionUID = 1L;
     private int hrs;
     private int mins;
     private int secs;
