@@ -21,10 +21,10 @@ public class JBWebviewFX extends VBean {
 
     public final static ID SET_CONTENT = ID.registerProperty("SET_CONTENT");
     public final static ID LINK_PRESS = ID.registerProperty("LINK_PRESS");
-    public static callBack mc;
+    private static final long serialVersionUID = 1L;
     private static final int JFXPANEL_WIDTH_INT = 300;
     private static final int JFXPANEL_HEIGHT_INT = 250;
-    private static JFXPanel fxContainer;
+    private JFXPanel fxContainer;
     private IHandler m_handler;
     String content;
     WebView webView;
@@ -40,16 +40,16 @@ public class JBWebviewFX extends VBean {
         m_handler = handler;
         super.init(handler);
 
+        setLayout(new BorderLayout());
         fxContainer = new JFXPanel();
-
         fxContainer.setPreferredSize(new Dimension(JFXPANEL_WIDTH_INT, JFXPANEL_HEIGHT_INT));
+        add(fxContainer, BorderLayout.CENTER);
 
         // create JavaFX scene
         Platform.runLater(new Runnable() {
             @Override
             public void run() {
                 createScene();
-                add(fxContainer);
             }
 
         });
@@ -84,26 +84,25 @@ public class JBWebviewFX extends VBean {
         System.out.println("scene1");
         webView = new WebView();
 
-        final JBWebviewFX ml = this;
         System.out.println("scene2");
         webView.getEngine().getLoadWorker().stateProperty().addListener(
-                new ChangeListener() {
-            @Override
-            public void changed(ObservableValue observable, Object oldValue, Object newValue) {
+                new ChangeListener<Worker.State>() {
+                    @Override
+                    public void changed(ObservableValue<? extends Worker.State> observable, Worker.State oldValue, Worker.State newValue) {
 
-                if (newValue != Worker.State.SUCCEEDED) {
-                    return;
+                        if (newValue != Worker.State.SUCCEEDED) {
+                            return;
+                        }
+                        System.out.println("scene3");
+                        JSObject window = (JSObject) webView.getEngine().executeScript("window");
+
+                        callBack cb = new callBack();
+                        System.out.println("scene4");
+                        cb.mobj = JBWebviewFX.this;
+                        window.setMember("myCallBack", cb);
+                    }
+
                 }
-                System.out.println("scene3");
-                JSObject window = (JSObject) webView.getEngine().executeScript("window");
-
-                mc = new callBack();
-                System.out.println("scene4");
-                mc.mobj = ml;
-                window.setMember("myCallBack", mc);
-            }
-
-        }
         );
 
         VBox vBox = new VBox(webView);

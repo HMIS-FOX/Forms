@@ -9,6 +9,8 @@ public class Stopwatch extends VBean {
     public final static ID START = ID.registerProperty("START");
     public final static ID STOP = ID.registerProperty("STOP");
     public final static ID RESET = ID.registerProperty("RESET");
+    public final static ID PAUSE = ID.registerProperty("PAUSE");
+    private static final long serialVersionUID = 1L;
     
     private TimerLabel theTime;
 
@@ -31,11 +33,13 @@ public class Stopwatch extends VBean {
         System.out.println("set");
 
         if (property == START) {
-            stopTheTimer();
-        } else if (property == STOP) {
             startTheTimer();
+        } else if (property == STOP) {
+            stopTheTimer();
         } else if (property == RESET) {
             resetTheTimer();
+        } else if (property == PAUSE) {
+            pauseTheTimer();
         }
         return super.setProperty(property, value);
     }
