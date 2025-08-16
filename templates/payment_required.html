@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Payment Required</h1>
+<p>Please complete payment to continue.</p>
+<form id="checkout" method="post" action="/create-checkout-session">
+  <button type="submit">Pay</button>
+</form>
+{% endblock %}

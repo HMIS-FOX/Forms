@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Patient History</h1>
+<form id="history" method="post" action="/api/patient_history">
+  <input type="text" name="patientno" placeholder="Patient No" required />
+  <button type="submit">Summarize</button>
+</form>
+{% endblock %}

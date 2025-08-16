@@ -1,0 +1,4 @@
+You are a medical assistant. Based on the transcript below, draft a differential diagnosis list and a concise plan. Note relevant positives/negatives. If insufficient data, state that clearly.
+
+Transcript:
+{transcript}
